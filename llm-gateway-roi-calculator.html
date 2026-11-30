@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="DAP5OxbQWlkWg3E-838aTb4W8RP-yG6_Dae9UgvgcYU" />
+  <title>LLM Gateway ROI Calculator (2026) — Cut Token Bills 60%</title>
+  <meta name="description" content="Free 2026 LLM Gateway &amp; Prompt Caching ROI Calculator. Compare LiteLLM vs Portkey vs Helicone, cut token spend up to 60%, and calculate payback days." />
+  <link rel="canonical" href="https://luffy55ru.github.io/ai-roi-calculator/llm-gateway-roi-calculator.html" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AIROI.dev" />
+  <meta property="og:title" content="LLM Gateway ROI Calculator (2026) — Cut Token Bills 60%" />
+  <meta property="og:description" content="Free 2026 LLM Gateway &amp; Prompt Caching ROI Calculator. Compare LiteLLM vs Portkey vs Helicone, cut token spend up to 60%, and calculate payback days." />
+  <meta property="og:url" content="https://luffy55ru.github.io/ai-roi-calculator/llm-gateway-roi-calculator.html" />
+  <meta property="og:image" content="https://luffy55ru.github.io/ai-roi-calculator/og-cover.png" />
+
+  <!-- Twitter Large Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@AIROIdevyy" />
+  <meta name="twitter:title" content="LLM Gateway ROI Calculator (2026) — Cut Token Bills 60%" />
+  <meta name="twitter:description" content="Free 2026 LLM Gateway &amp; Prompt Caching ROI Calculator. Compare LiteLLM vs Portkey vs Helicone, cut token spend up to 60%, and calculate payback days." />
+  <meta name="twitter:image" content="https://luffy55ru.github.io/ai-roi-calculator/og-cover.png" />
+
+  <!-- Favicons for Google Search & Browsers -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .gateway-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.45rem;
+    }
+    @media (max-width: 540px) {
+      .gateway-grid { grid-template-columns: 1fr; }
+    }
+    .gateway-btn {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .gateway-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .gateway-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(99, 102, 241, 0.14));
+      border-color: var(--accent-emerald);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15);
+    }
+    .gateway-btn-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    .gateway-btn-meta {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .num-input {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: #34d399;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: right;
+    }
+    .num-input:focus {
+      outline: none;
+      border-color: var(--accent-emerald);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+    .comp-table th,
+    .comp-table td {
+      padding: 0.95rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .comp-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .comp-table tr:last-child td {
+      border-bottom: none;
+    }
+    .comp-table tr.active-row {
+      background: rgba(16, 185, 129, 0.09);
+    }
+    .mono-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+    .pill-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      margin-left: 0.35rem;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "LLM Gateway & Prompt Caching ROI Calculator (2026) — LiteLLM vs Portkey vs Helicone",
+        "url": "https://luffy55ru.github.io/ai-roi-calculator/llm-gateway-roi-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Interactive 2026 calculator comparing LiteLLM Open-Source, Portkey Pro, Helicone Pro, and Custom Build gateways across semantic prompt caching, model fallback routing, DevOps hours reclaimed, annual ROI percentage, and break-even days.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI ROI Calculators",
+            "item": "https://luffy55ru.github.io/ai-roi-calculator/index.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "LLM Gateway ROI Calculator (2026)",
+            "item": "https://luffy55ru.github.io/ai-roi-calculator/llm-gateway-roi-calculator.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much can an LLM gateway and semantic prompt caching save in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most production AI teams reduce monthly token bills by 35% to 60% by combining semantic prompt caching (cutting 85%–90% of token fees on repeated queries) with model fallback routing that sends simple classification, extraction, and summarization prompts to lower-cost models like Gemini 2.5 Flash or DeepSeek."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should we choose LiteLLM Open-Source, Portkey Pro ($49), Helicone Pro ($79), or a custom build?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LiteLLM Open-Source fits teams wanting zero license fees and self-hosted VPC control with moderate DevOps setup. Portkey Pro ($49/mo) and Helicone Pro ($79/mo) deliver faster break-even for lean engineering teams by automating retries, semantic caching, observability, and rate limits out of the box, whereas a custom build typically requires 40+ engineering hours upfront and ongoing maintenance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are Monthly Net Savings, Annual ROI %, and Break-Even Days calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Monthly Net Savings equals semantic cache token savings plus model routing savings plus reclaimed DevOps engineering payroll, minus monthly gateway subscription or hosting costs. Annual ROI % divides net annual benefit after initial setup effort by total Year-1 gateway and setup cost, and Break-Even Days measures how quickly monthly gross savings recover initial setup and first-month platform fees."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-icon">⚡</span>
+        <span>AIROI<span style="color:#34d399;">.dev</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">All Calculators</a></li>
+        <li><a href="api-management-platform-roi-calculator.html">API Platform ROI</a></li>
+        <li><a href="gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html">Token Compare</a></li>
+        <li><a href="gemini-api-pricing-calculator-2026.html">Gemini Pricing</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://customgpt.ai/?fpr=ramadan-bf3619" target="_blank" rel="noopener sponsored" class="btn-primary">Try CustomGPT API →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="trust-pill">● 2026 LLM Gateway &amp; Prompt Caching Benchmark</div>
+    <h1>
+      LLM Gateway &amp; Prompt Caching<br />
+      <span class="gradient-text">ROI Calculator (2026)</span>
+    </h1>
+    <p>
+      Compare <strong>LiteLLM vs. Portkey vs. Helicone</strong> vs. a custom build. Model <strong>semantic cache hit rates</strong>, <strong>model fallback routing</strong>, and <strong>DevOps hours reclaimed</strong> to see your exact monthly net savings, annual ROI %, and break-even days.
+    </p>
+  </section>
+
+  <main class="container">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Configure Traffic, Caching &amp; Gateway</h2>
+            <p class="card-subtitle">Adjust sliders or type exact numbers to recalculate all 4 gateways live.</p>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Gateway Choice</span>
+            <span id="gatewayTagVal" class="control-value">Portkey Pro ($49/mo)</span>
+          </div>
+          <div class="gateway-grid" role="radiogroup" aria-label="Gateway Choice">
+            <button type="button" class="gateway-btn" data-gateway="litellm">
+              <span class="gateway-btn-title">LiteLLM Open-Source</span>
+              <span class="gateway-btn-meta">$0 license • Self-hosted proxy</span>
+            </button>
+            <button type="button" class="gateway-btn active" data-gateway="portkey">
+              <span class="gateway-btn-title">Portkey Pro — $49/mo</span>
+              <span class="gateway-btn-meta">Managed routing &amp; semantic cache</span>
+            </button>
+            <button type="button" class="gateway-btn" data-gateway="helicone">
+              <span class="gateway-btn-title">Helicone Pro — $79/mo</span>
+              <span class="gateway-btn-meta">Edge logging, cache &amp; rate limits</span>
+            </button>
+            <button type="button" class="gateway-btn" data-gateway="custom">
+              <span class="gateway-btn-title">Custom Build (DIY)</span>
+              <span class="gateway-btn-meta">$150/mo infra • High eng maintenance</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Monthly LLM Spend ($ USD)</span>
+            <span id="llmSpendVal" class="control-value">$5,000/mo</span>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="llmSpend" min="200" max="50000" step="100" value="5000" />
+            <input type="number" id="llmSpendNum" class="num-input" min="200" max="250000" step="100" value="5000" aria-label="Monthly LLM Spend USD" />
+          </div>
+          <div class="range-hints">
+            <span>$200/mo</span>
+            <span>$25,000/mo</span>
+            <span>$50,000/mo</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Semantic Cache Hit Rate (%)</span>
+            <span id="cacheRateVal" class="control-value">25%</span>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="cacheRate" min="0" max="65" step="1" value="25" />
+            <input type="number" id="cacheRateNum" class="num-input" min="0" max="80" step="1" value="25" aria-label="Semantic Cache Hit Rate Percent" />
+          </div>
+          <div class="range-hints">
+            <span>0% (No cache)</span>
+            <span>30% (Typical RAG)</span>
+            <span>65% (High repeat)</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Model Routing Fallback (% Traffic to Smaller Models)</span>
+            <span id="routingPctVal" class="control-value">40%</span>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="routingPct" min="0" max="80" step="5" value="40" />
+            <input type="number" id="routingPctNum" class="num-input" min="0" max="90" step="5" value="40" aria-label="Model Routing Fallback Percent" />
+          </div>
+          <div class="range-hints">
+            <span>0% (Frontier only)</span>
+            <span>40% (Hybrid)</span>
+            <span>80% (Aggressive)</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>DevOps Gateway Hours / Month</span>
+            <span id="devopsHoursVal" class="control-value">30 hrs/mo</span>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="devopsHours" min="5" max="120" step="5" value="30" />
+            <input type="number" id="devopsHoursNum" class="num-input" min="0" max="300" step="5" value="30" aria-label="DevOps Gateway Hours Per Month" />
+          </div>
+          <div class="range-hints">
+            <span>5 hrs</span>
+            <span>60 hrs</span>
+            <span>120 hrs</span>
+          </div>
+        </div>
+
+        <div class="control-group" style="margin-bottom:0.25rem;">
+          <div class="control-label">
+            <span>Engineer Hourly Rate ($ USD)</span>
+            <span id="engRateVal" class="control-value">$100/hr</span>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="engRate" min="40" max="200" step="5" value="100" />
+            <input type="number" id="engRateNum" class="num-input" min="25" max="350" step="5" value="100" aria-label="Engineer Hourly Rate USD" />
+          </div>
+          <div class="range-hints">
+            <span>$40/hr</span>
+            <span>$120/hr</span>
+            <span>$200/hr</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-highlight">
+          <div class="result-label">Monthly Net Savings</div>
+          <div id="monthlyNetBox" class="result-big-number">$4,616/mo</div>
+          <p id="roiSubtext" class="result-subtext">
+            $55,192 net Year-1 impact after $49/mo Portkey Pro license &amp; 2h setup.
+          </p>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-box-label">Annual ROI %</div>
+            <div id="annualRoiPctBox" class="metric-box-val" style="color:#34d399;">7,004%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">Break-Even Days</div>
+            <div id="breakEvenBox" class="metric-box-val" style="color:#93c5fd;">2 Days</div>
+          </div>
+        </div>
+
+        <div class="model-bar-list" style="margin-bottom:1.15rem;">
+          <div class="model-bar-item">
+            <div class="model-bar-header">
+              <span>Token Savings (Caching + Routing)</span>
+              <span id="tokenSavedMo" style="color:#34d399;">$2,205/mo (44% bill cut)</span>
+            </div>
+            <div class="model-bar-track">
+              <div id="tokenBarFill" class="model-bar-fill" style="width:47%;"></div>
+            </div>
+          </div>
+          <div class="model-bar-item">
+            <div class="model-bar-header">
+              <span id="devopsLabel">DevOps Payroll Reclaimed (82% Automated)</span>
+              <span id="devopsSavedMo" style="color:#93c5fd;">$2,460/mo</span>
+            </div>
+            <div class="model-bar-track">
+              <div id="devopsBarFill" class="model-bar-fill" style="width:53%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card" style="border-color:var(--accent-emerald);">
+          <div class="rec-top">
+            <span class="rec-title">CustomGPT.ai — Turnkey RAG &amp; Gateway API</span>
+            <span class="rec-badge">Zero Vector Ops</span>
+          </div>
+          <p class="rec-desc">Skip maintaining your own chunking, semantic cache, and citation guardrails. Deploy a production RAG API with built-in anti-hallucination and usage controls.</p>
+          <div class="rec-footer">
+            <span class="rec-price">Starts $89/mo • REST API Included</span>
+            <a href="https://customgpt.ai/?fpr=ramadan-bf3619" target="_blank" rel="noopener sponsored" class="btn-primary">Try CustomGPT.ai →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Side-by-Side Comparison Table -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>LiteLLM vs. Portkey vs. Helicone vs. Custom Build (Live ROI Table)</h2>
+        <p style="color:var(--text-secondary);">All numbers update dynamically from your current LLM spend, cache hit rate, routing %, and engineering rate.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>LLM Gateway</th>
+              <th>Monthly Fee</th>
+              <th>Monthly Net Savings</th>
+              <th>Annual ROI %</th>
+              <th>Break-Even</th>
+              <th>Caching &amp; Routing Strength</th>
+            </tr>
+          </thead>
+          <tbody id="compTableBody">
+            <!-- Populated dynamically by script -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- B2B Affiliate CTA Cards -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>B2B AI Stack Partners to Cut Gateway &amp; Engineering Overhead</h2>
+        <p style="color:var(--text-secondary);">Pair your LLM gateway with managed RAG infrastructure and automated engineering meeting intelligence.</p>
+      </div>
+      <div class="partner-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+        <div class="rec-card" style="margin-top:0; border-color:var(--accent-emerald);">
+          <div class="rec-top">
+            <span class="rec-title">⚡ CustomGPT.ai</span>
+            <span class="rec-badge">Managed RAG API</span>
+          </div>
+          <p class="rec-desc">Eliminate custom LangChain, vector DB, and prompt-caching boilerplate. Ship accurate, citation-backed enterprise RAG chatbots and APIs in minutes.</p>
+          <div class="rec-footer">
+            <span class="rec-price">7-Day Free Trial • No Ops Overhead</span>
+            <a href="https://customgpt.ai/?fpr=ramadan-bf3619" target="_blank" rel="noopener sponsored" class="btn-primary">Launch CustomGPT.ai →</a>
+          </div>
+        </div>
+
+        <div class="rec-card" style="margin-top:0;">
+          <div class="rec-top">
+            <span class="rec-title">🎙️ Fireflies.ai</span>
+            <span class="rec-badge">Eng &amp; Ops Sync</span>
+          </div>
+          <p class="rec-desc">Automate architecture reviews, API incident post-mortems, and sprint action items with searchable AI transcripts, Slack alerts, and CRM/Jira webhooks.</p>
+          <div class="rec-footer">
+            <span class="rec-price">Free Plan Available • Pro $10/seat</span>
+            <a href="https://fireflies.ai/?fpr=ramadan-f8b4db" target="_blank" rel="noopener sponsored" class="btn-primary">Try Fireflies.ai →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>LLM Gateway &amp; Prompt Caching ROI FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How much can an LLM gateway and semantic prompt caching save in 2026? <span>+</span></summary>
+          <p>Combining semantic prompt caching (which eliminates ~90% of token charges on repeated or semantically similar prompts) with fallback routing (sending 30%–50% of simple classification or extraction calls to fast models like Gemini 2.5 Flash or DeepSeek) routinely cuts monthly LLM API bills by 35% to 60%.</p>
+        </details>
+        <details class="faq-item">
+          <summary>LiteLLM Open-Source vs. Portkey Pro vs. Helicone Pro — which has the best ROI? <span>+</span></summary>
+          <p>LiteLLM Open-Source ($0 license) maximizes long-term margin for teams with spare DevOps capacity and strict VPC requirements. Portkey Pro ($49/mo) and Helicone Pro ($79/mo) deliver faster 1–3 day payback for product teams by providing managed semantic caching, automatic provider fallbacks, retries, and observability without building proxy infrastructure.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does a custom DIY LLM gateway have lower Year-1 ROI? <span>+</span></summary>
+          <p>Building your own proxy with Redis semantic caching, provider SDK adapters, circuit breakers, and token telemetry typically consumes 40+ engineering hours upfront plus ongoing maintenance every time OpenAI, Anthropic, or Google changes a model schema—delaying break-even by months.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Prominent Internal Links -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Explore Related AI Cost &amp; Token Calculators</h2>
+      </div>
+      <div class="partner-grid">
+        <a href="api-management-platform-roi-calculator.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">🔌 API Management Platform ROI Calculator</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Model full-stack API gateway governance, OAuth/rate-limiting payroll savings, and call-volume tiers.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Open API ROI Calculator →</span>
+        </a>
+        <a href="gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">⚖️ GPT-4o vs Claude 3.7 vs DeepSeek R1 Calculator</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Compare exact input/output token bills across frontier and reasoning models before setting routing rules.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Compare Model Tokens →</span>
+        </a>
+        <a href="gemini-api-pricing-calculator-2026.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">💎 Gemini 2.5 Pro &amp; Flash Pricing Calculator</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Calculate 75% Gemini context caching savings and fallback routing costs against GPT-4o &amp; Claude.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Open Gemini Calculator →</span>
+        </a>
+        <a href="index.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">⚡ All AI Stack &amp; ROI Calculators</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Browse the complete AIROI.dev suite for ChatGPT vs API, CustomGPT, Fireflies, and stack consolidation.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">View All Calculators →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>⚡ AIROI.dev</strong> — <a href="index.html" style="color:#34d399;">Back to All AI ROI Calculators</a></div>
+      <div>2026 Independent AI &amp; LLM Gateway Pricing Benchmarks</div>
+    </div>
+  </footer>
+
+  <script>
+    const GATEWAYS = {
+      litellm: {
+        name: "LiteLLM Open-Source",
+        shortLabel: "LiteLLM OSS ($0/mo)",
+        monthlyFee: 0,
+        feeLabel: "$0/mo (OSS)",
+        setupHours: 6,
+        devopsAutoPct: 0.65,
+        tokenCapture: 0.95,
+        strength: "Self-hosted Python proxy, 100+ providers, Redis cache"
+      },
+      portkey: {
+        name: "Portkey Pro",
+        shortLabel: "Portkey Pro ($49/mo)",
+        monthlyFee: 49,
+        feeLabel: "$49/mo",
+        setupHours: 2,
+        devopsAutoPct: 0.82,
+        tokenCapture: 1.00,
+        strength: "Managed semantic cache, conditional routing, guardrails"
+      },
+      helicone: {
+        name: "Helicone Pro",
+        shortLabel: "Helicone Pro ($79/mo)",
+        monthlyFee: 79,
+        feeLabel: "$79/mo",
+        setupHours: 2,
+        devopsAutoPct: 0.80,
+        tokenCapture: 0.98,
+        strength: "1-line edge proxy, prompt caching, latency & cost analytics"
+      },
+      custom: {
+        name: "Custom Build (DIY)",
+        shortLabel: "Custom Build ($150/mo infra)",
+        monthlyFee: 150,
+        feeLabel: "$150/mo infra",
+        setupHours: 45,
+        devopsAutoPct: 0.15,
+        tokenCapture: 0.65,
+        strength: "Full control, high upfront build & schema maintenance"
+      }
+    };
+
+    let selectedGateway = "portkey";
+
+    const controls = [
+      { range: document.getElementById("llmSpend"), num: document.getElementById("llmSpendNum") },
+      { range: document.getElementById("cacheRate"), num: document.getElementById("cacheRateNum") },
+      { range: document.getElementById("routingPct"), num: document.getElementById("routingPctNum") },
+      { range: document.getElementById("devopsHours"), num: document.getElementById("devopsHoursNum") },
+      { range: document.getElementById("engRate"), num: document.getElementById("engRateNum") }
+    ];
+
+    function computeGatewayMetrics(key, spend, cacheHit, routingPct, devopsHrs, engRate) {
+      const gw = GATEWAYS[key];
+      // Semantic cache avoids ~90% of token spend on cache hits; routing saves ~72% on remaining traffic
+      const cachedSavingsRaw = spend * cacheHit * 0.90;
+      const uncachedSpend = spend * (1 - cacheHit);
+      const routedSavingsRaw = uncachedSpend * routingPct * 0.72;
+      const cappedRawTokenSavings = Math.min(spend * 0.78, cachedSavingsRaw + routedSavingsRaw);
+
+      const tokenSavingsMo = Math.round(cappedRawTokenSavings * gw.tokenCapture);
+      const devopsSavingsMo = Math.round(devopsHrs * engRate * gw.devopsAutoPct);
+      const grossSavingsMo = tokenSavingsMo + devopsSavingsMo;
+      const netSavingsMo = grossSavingsMo - gw.monthlyFee;
+
+      const setupCost = gw.setupHours * engRate;
+      const year1Cost = gw.monthlyFee * 12 + setupCost;
+      const year1Net = netSavingsMo * 12 - setupCost;
+      const annualRoiPct = year1Cost > 0 ? Math.round((year1Net / year1Cost) * 100) : 0;
+
+      const breakEvenDays = grossSavingsMo > 0
+        ? Math.max(1, Math.ceil(((setupCost + gw.monthlyFee) / grossSavingsMo) * 30))
+        : null;
+
+      return {
+        gw,
+        tokenSavingsMo,
+        devopsSavingsMo,
+        grossSavingsMo,
+        netSavingsMo,
+        setupCost,
+        year1Net,
+        annualRoiPct,
+        breakEvenDays
+      };
+    }
+
+    function formatCurrency(val) {
+      const sign = val < 0 ? "-" : "";
+      return `${sign}$${Math.abs(val).toLocaleString()}`;
+    }
+
+    function render() {
+      const spend = Math.max(0, parseFloat(controls[0].num.value) || 0);
+      const cacheHit = Math.min(0.9, Math.max(0, (parseFloat(controls[1].num.value) || 0) / 100));
+      const routingPct = Math.min(0.95, Math.max(0, (parseFloat(controls[2].num.value) || 0) / 100));
+      const devopsHrs = Math.max(0, parseFloat(controls[3].num.value) || 0);
+      const engRate = Math.max(0, parseFloat(controls[4].num.value) || 0);
+
+      // Update input badges
+      document.getElementById("gatewayTagVal").textContent = GATEWAYS[selectedGateway].shortLabel;
+      document.getElementById("llmSpendVal").textContent = `${formatCurrency(Math.round(spend))}/mo`;
+      document.getElementById("cacheRateVal").textContent = `${Math.round(cacheHit * 100)}%`;
+      document.getElementById("routingPctVal").textContent = `${Math.round(routingPct * 100)}%`;
+      document.getElementById("devopsHoursVal").textContent = `${Math.round(devopsHrs)} hrs/mo`;
+      document.getElementById("engRateVal").textContent = `$${Math.round(engRate)}/hr`;
+
+      const active = computeGatewayMetrics(selectedGateway, spend, cacheHit, routingPct, devopsHrs, engRate);
+      const billCutPct = spend > 0 ? Math.round((active.tokenSavingsMo / spend) * 100) : 0;
+
+      document.getElementById("monthlyNetBox").textContent = `${formatCurrency(active.netSavingsMo)}/mo`;
+      document.getElementById("roiSubtext").textContent =
+        `${formatCurrency(active.year1Net)} Year-1 net impact after ${active.gw.feeLabel} & ${active.gw.setupHours}h setup ($${active.setupCost.toLocaleString()}).`;
+      document.getElementById("annualRoiPctBox").textContent = `${active.annualRoiPct.toLocaleString()}%`;
+      document.getElementById("breakEvenBox").textContent =
+        active.breakEvenDays === null ? "No Payback" : `${active.breakEvenDays} ${active.breakEvenDays === 1 ? "Day" : "Days"}`;
+
+      const totalGross = Math.max(1, active.grossSavingsMo);
+      const tokenShare = Math.round((active.tokenSavingsMo / totalGross) * 100);
+      const devopsShare = 100 - tokenShare;
+
+      document.getElementById("tokenSavedMo").textContent = `${formatCurrency(active.tokenSavingsMo)}/mo (${billCutPct}% bill cut)`;
+      document.getElementById("devopsLabel").textContent = `DevOps Payroll Reclaimed (${Math.round(active.gw.devopsAutoPct * 100)}% Automated)`;
+      document.getElementById("devopsSavedMo").textContent = `${formatCurrency(active.devopsSavingsMo)}/mo`;
+      document.getElementById("tokenBarFill").style.width = `${tokenShare}%`;
+      document.getElementById("devopsBarFill").style.width = `${devopsShare}%`;
+
+      // Update comparison table across all 4 gateways
+      const keys = ["litellm", "portkey", "helicone", "custom"];
+      const allMetrics = keys.map(k => ({ key: k, ...computeGatewayMetrics(k, spend, cacheHit, routingPct, devopsHrs, engRate) }));
+      const bestNetKey = allMetrics.reduce((best, cur) => (cur.netSavingsMo > best.netSavingsMo ? cur : best), allMetrics[0]).key;
+
+      const tbody = document.getElementById("compTableBody");
+      tbody.innerHTML = allMetrics.map(m => {
+        const isSelected = m.key === selectedGateway;
+        const isBest = m.key === bestNetKey;
+        const breakEvenLabel = m.breakEvenDays === null ? "No Payback" : `${m.breakEvenDays} ${m.breakEvenDays === 1 ? "Day" : "Days"}`;
+        return `
+          <tr class="${isSelected ? "active-row" : ""}">
+            <td>
+              <strong>${m.gw.name}</strong>
+              ${isBest ? '<span class="pill-tag">Highest Net</span>' : ""}
+            </td>
+            <td class="mono-cell">${m.gw.feeLabel}</td>
+            <td class="mono-cell" style="color:${m.netSavingsMo >= 0 ? "#34d399" : "#f43f5e"};">${formatCurrency(m.netSavingsMo)}/mo</td>
+            <td class="mono-cell" style="color:${m.annualRoiPct >= 0 ? "#93c5fd" : "#f43f5e"};">${m.annualRoiPct.toLocaleString()}%</td>
+            <td class="mono-cell">${breakEvenLabel}</td>
+            <td style="color:var(--text-secondary); font-size:0.84rem;">${m.gw.strength}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Sync sliders and number inputs
+    controls.forEach(({ range, num }) => {
+      range.addEventListener("input", () => {
+        num.value = range.value;
+        render();
+      });
+      num.addEventListener("input", () => {
+        const val = parseFloat(num.value);
+        if (!Number.isNaN(val)) {
+          range.value = Math.min(parseFloat(range.max), Math.max(parseFloat(range.min), val));
+        }
+        render();
+      });
+    });
+
+    // Gateway selector buttons
+    document.querySelectorAll(".gateway-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedGateway = btn.dataset.gateway;
+        document.querySelectorAll(".gateway-btn").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

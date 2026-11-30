@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="DAP5OxbQWlkWg3E-838aTb4W8RP-yG6_Dae9UgvgcYU" />
+  <title>AWS API Gateway vs Kong vs Apigee Cost &amp; ROI Calculator (2026)</title>
+  <meta name="description" content="Compare AWS API Gateway, Kong &amp; Apigee TCO in 2026. Calculate API ROI and API management ROI across traffic, payload size &amp; engineering hours." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://luffy55ru.github.io/ai-roi-calculator/aws-api-gateway-vs-kong-vs-apigee-cost-calculator.html" />
+
+  <!-- Favicons for Google Search & Browsers -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AWS API Gateway vs Kong vs Apigee Cost &amp; ROI Calculator (2026)" />
+  <meta property="og:description" content="Compare monthly cost and Total Cost of Ownership across AWS API Gateway HTTP ($1/M), AWS REST ($3.50/M), Kong Konnect, Google Apigee, and Self-Hosted Gateways." />
+  <meta property="og:url" content="https://luffy55ru.github.io/ai-roi-calculator/aws-api-gateway-vs-kong-vs-apigee-cost-calculator.html" />
+  <meta property="og:image" content="https://luffy55ru.github.io/ai-roi-calculator/og-cover.png" />
+
+  <!-- Twitter Large Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@AIROIdevyy" />
+  <meta name="twitter:title" content="AWS API Gateway vs Kong vs Apigee Cost &amp; ROI Calculator (2026)" />
+  <meta name="twitter:description" content="Calculate API ROI and 2026 API Gateway TCO across AWS HTTP/REST, Kong Konnect, Google Apigee, and Self-Hosted clusters." />
+  <meta name="twitter:image" content="https://luffy55ru.github.io/ai-roi-calculator/og-cover.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .gateway-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.35rem;
+    }
+    .gw-option {
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .gw-option:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      color: var(--text-primary);
+    }
+    .gw-option.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--accent-emerald);
+      color: var(--text-primary);
+    }
+    .gw-option span {
+      display: block;
+      font-size: 0.75rem;
+      color: #34d399;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 0.15rem;
+    }
+    .tco-table-wrap {
+      overflow-x: auto;
+      margin-top: 1.5rem;
+    }
+    .tco-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .tco-table th,
+    .tco-table td {
+      padding: 0.85rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .tco-table th {
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tco-table td.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+    .tco-row-winner {
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .winner-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      margin-left: 0.4rem;
+    }
+    .inline-link {
+      color: #34d399;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .inline-link:hover {
+      color: #6ee7b7;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AWS API Gateway vs Kong vs Apigee Cost & ROI Calculator (2026)",
+        "url": "https://luffy55ru.github.io/ai-roi-calculator/aws-api-gateway-vs-kong-vs-apigee-cost-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "description": "Interactive 2026 API Gateway TCO & API ROI calculator comparing AWS API Gateway HTTP ($1/M), AWS REST ($3.50/M), Kong Konnect, Google Apigee, and Self-Hosted Gateways.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI & API ROI Calculators",
+            "item": "https://luffy55ru.github.io/ai-roi-calculator/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "API Management Platform ROI Calculator",
+            "item": "https://luffy55ru.github.io/ai-roi-calculator/api-management-platform-roi-calculator.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AWS API Gateway vs Kong vs Apigee Cost & ROI Calculator",
+            "item": "https://luffy55ru.github.io/ai-roi-calculator/aws-api-gateway-vs-kong-vs-apigee-cost-calculator.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the price difference between AWS API Gateway HTTP ($1/M) and REST ($3.50/M)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AWS API Gateway HTTP APIs cost $1.00 per million requests (71% cheaper on request charges) versus $3.50 per million requests for REST APIs, plus $0.09/GB data transfer after the first 100 GB. HTTP APIs support JWT auth and Lambda/ALB integrations, while REST APIs add WAF, usage plans, and request transformation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is Kong Konnect or Google Apigee worth it over AWS API Gateway?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kong Konnect and Google Apigee deliver higher API management ROI for multi-cloud workloads, complex developer portals, enterprise rate-limiting, and centralized governance across Kubernetes and cloud services—especially when engineering maintenance savings outweigh base platform fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a self-hosted API gateway actually cheaper than AWS, Kong, or Apigee?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rarely when measuring true Total Cost of Ownership (TCO). Even though self-hosted NGINX, Envoy, or Kong OSS has $0 license fees, 30 to 80 engineering hours per month spent on Kubernetes ingress, TLS rotation, rate-limit Redis clusters, and on-call incidents typically exceed managed gateway fees by 3x to 6x."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-icon">⚡</span>
+        <span>AIROI<span style="color:#34d399;">.dev</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">All Calculators</a></li>
+        <li><a href="api-management-platform-roi-calculator.html">API Management ROI</a></li>
+        <li><a href="llm-gateway-roi-calculator.html">LLM Gateway ROI</a></li>
+        <li><a href="customgpt-pricing-and-roi-calculator.html">CustomGPT ROI</a></li>
+        <li><a href="fireflies-ai-roi-calculator.html">Fireflies ROI</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://customgpt.ai/?fpr=ramadan-bf3619" target="_blank" rel="noopener sponsored" class="btn-primary">Try CustomGPT API →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="trust-pill">● 2026 Cloud &amp; Self-Hosted API Gateway TCO Benchmark</div>
+    <h1>
+      API Gateway Cost &amp; ROI Calculator (2026):<br />
+      <span class="gradient-text">AWS API Gateway vs Kong vs Apigee</span>
+    </h1>
+    <p>
+      Compare true monthly cost and Total Cost of Ownership (TCO) across <strong>AWS API Gateway HTTP ($1/M)</strong>, <strong>AWS REST ($3.50/M)</strong>, <strong>Kong Konnect</strong>, <strong>Google Apigee</strong>, and <strong>Self-Hosted Gateways</strong>. Factor in payload egress and engineering maintenance to measure real <strong>API ROI</strong>.
+    </p>
+  </section>
+
+  <main class="container">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Configure Traffic &amp; Engineering Overhead</h2>
+            <p class="card-subtitle">Adjust monthly volume, payload egress, gateway mode, and DevOps hours.</p>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Monthly API Requests (Millions)</span>
+            <span id="reqMillionsVal" class="control-value">25M req/mo</span>
+          </div>
+          <input type="range" id="reqMillions" min="1" max="200" step="1" value="25" />
+          <div class="range-hints">
+            <span>1M req</span>
+            <span>100M req</span>
+            <span>200M req</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Avg Payload Size (KB)</span>
+            <span id="payloadKbVal" class="control-value">16 KB (381 GB)</span>
+          </div>
+          <input type="range" id="payloadKb" min="1" max="256" step="1" value="16" />
+          <div class="range-hints">
+            <span>1 KB</span>
+            <span>128 KB</span>
+            <span>256 KB</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>AWS Gateway Type (HTTP vs REST)</span>
+            <span id="gatewayTypeVal" class="control-value">HTTP ($1.00/M)</span>
+          </div>
+          <div class="gateway-toggle" role="group" aria-label="Gateway Type HTTP vs REST">
+            <button type="button" class="gw-option active" data-type="http" id="btnHttp">
+              HTTP API Mode
+              <span>$1.00 / 1M requests</span>
+            </button>
+            <button type="button" class="gw-option" data-type="rest" id="btnRest">
+              REST API Mode
+              <span>$3.50 / 1M requests</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Engineering Maintenance Hours / Mo (Self-Hosted Baseline)</span>
+            <span id="engHoursVal" class="control-value">45 hrs/mo</span>
+          </div>
+          <input type="range" id="engHours" min="5" max="200" step="5" value="45" />
+          <div class="range-hints">
+            <span>5 hrs</span>
+            <span>100 hrs</span>
+            <span>200 hrs</span>
+          </div>
+        </div>
+
+        <div class="control-group" style="margin-bottom:0.25rem;">
+          <div class="control-label">
+            <span>Engineer Hourly Rate ($ USD)</span>
+            <span id="engRateVal" class="control-value">$110/hr</span>
+          </div>
+          <input type="range" id="engRate" min="40" max="220" step="5" value="110" />
+          <div class="range-hints">
+            <span>$40/hr</span>
+            <span>$130/hr</span>
+            <span>$220/hr</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-highlight">
+          <div class="result-label" id="winnerLabel">Lowest TCO Winner: AWS HTTP API</div>
+          <div id="annualSavingsBig" class="result-big-number">$53,904/yr saved</div>
+          <p id="roiSubtext" class="result-subtext">
+            Annual TCO savings using AWS HTTP ($1/M) instead of a Self-Hosted Gateway ($5,285/mo TCO).
+          </p>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-box-label" id="selectedAwsLabel">Selected AWS HTTP TCO / Mo</div>
+            <div id="selectedAwsTco" class="metric-box-val" style="color:#34d399;">$793/mo</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">HTTP vs REST Request Delta</div>
+            <div id="httpRestDelta" class="metric-box-val" style="color:#93c5fd;">-$63/mo</div>
+          </div>
+        </div>
+
+        <div class="model-bar-list" id="tcoBarList" style="margin-bottom:1.15rem;">
+          <div class="model-bar-item">
+            <div class="model-bar-header">
+              <span>AWS API Gateway HTTP ($1.00/M)</span>
+              <span id="barValHttp" style="color:#34d399;">$793/mo</span>
+            </div>
+            <div class="model-bar-track">
+              <div id="barFillHttp" class="model-bar-fill" style="width:15%;"></div>
+            </div>
+          </div>
+
+          <div class="model-bar-item">
+            <div class="model-bar-header">
+              <span>AWS API Gateway REST ($3.50/M)</span>
+              <span id="barValRest" style="color:#6ee7b7;">$1,103/mo</span>
+            </div>
+            <div class="model-bar-track">
+              <div id="barFillRest" class="model-bar-fill" style="width:21%;"></div>
+            </div>
+          </div>
+
+          <div class="model-bar-item">
+            <div class="model-bar-header">
+              <span>Google Apigee (Managed Enterprise)</span>
+              <span id="barValApigee" style="color:#93c5fd;">$1,815/mo</span>
+            </div>
+            <div class="model-bar-track">
+              <div id="barFillApigee" class="model-bar-fill" style="width:34%;"></div>
+            </div>
+          </div>
+
+          <div class="model-bar-item">
+            <div class="model-bar-header">
+              <span>Kong Konnect (Hybrid Control Plane)</span>
+              <span id="barValKong" style="color:#c4b5fd;">$2,047/mo</span>
+            </div>
+            <div class="model-bar-track">
+              <div id="barFillKong" class="model-bar-fill" style="width:39%;"></div>
+            </div>
+          </div>
+
+          <div class="model-bar-item">
+            <div class="model-bar-header">
+              <span>Self-Hosted Gateway (NGINX / Envoy / Kong OSS)</span>
+              <span id="barValSelf" style="color:#fca5a5;">$5,285/mo</span>
+            </div>
+            <div class="model-bar-track">
+              <div id="barFillSelf" class="model-bar-fill" style="width:100%; background:linear-gradient(90deg, #f59e0b, #f43f5e);"></div>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:0.25rem;">
+          Need to model prompt caching, token governance, or broader platform savings? Open our <a href="api-management-platform-roi-calculator.html" class="inline-link">API Management Platform ROI Calculator</a> or check the <a href="llm-gateway-roi-calculator.html" class="inline-link">LLM Gateway ROI Calculator</a>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Full 5-Gateway Monthly Cost & TCO Breakdown Table -->
+    <section class="section-block" style="margin-top:2.5rem;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2026 Monthly Cost &amp; Total Cost of Ownership (TCO) Breakdown</h2>
+            <p class="card-subtitle">Separates direct gateway + egress fees from hidden engineering maintenance payroll.</p>
+          </div>
+        </div>
+        <div class="tco-table-wrap">
+          <table class="tco-table">
+            <thead>
+              <tr>
+                <th>API Gateway Platform</th>
+                <th>Request + Infra + Egress / Mo</th>
+                <th>Eng Maintenance Ops / Mo</th>
+                <th>Total Monthly TCO</th>
+                <th>Annual TCO</th>
+              </tr>
+            </thead>
+            <tbody id="tcoTableBody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:1rem;">
+          Methodology: AWS egress billed at $0.09/GB after 100 GB free tier; Kong Konnect modeled at $150/mo control plane + $0.85/M req + $0.06/GB + $120/25M compute + 35% ops overhead; Google Apigee modeled at $500/mo base + $2.20/M req + $0.08/GB after 100 GB + 25% ops overhead; AWS HTTP/REST include 15%/20% ops overhead; Self-Hosted includes $180 cluster + $65/20M scaling + egress + 100% engineering maintenance hours. Explore all tools on <a href="index.html" class="inline-link">AIROI.dev</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- B2B Affiliate CTA Cards -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Cut API Build &amp; Ops Overhead Further with Proven AI Stack Tools</h2>
+        <p style="color:var(--text-secondary);">Eliminate months of custom RAG middleware and automate engineering architecture documentation.</p>
+      </div>
+      <div class="partner-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+        <div class="rec-card" style="margin-top:0; border-color:var(--accent-emerald);">
+          <div class="rec-top">
+            <span class="rec-title">⚡ CustomGPT.ai — Managed RAG &amp; API</span>
+            <span class="rec-badge">Skip Custom Vector Ops</span>
+          </div>
+          <p class="rec-desc">Instead of wiring custom embeddings, rate limits, and anti-hallucination guardrails behind your API gateway, deploy a production-ready REST RAG API in minutes with built-in citations.</p>
+          <div class="rec-footer">
+            <span class="rec-price">Starts $89/mo • 7-Day Free Trial</span>
+            <a href="https://customgpt.ai/?fpr=ramadan-bf3619" target="_blank" rel="noopener sponsored" class="btn-primary">Try CustomGPT.ai →</a>
+          </div>
+        </div>
+
+        <div class="rec-card" style="margin-top:0;">
+          <div class="rec-top">
+            <span class="rec-title">🎙️ Fireflies.ai — Engineering &amp; API Ops Sync</span>
+            <span class="rec-badge">Save 5+ Hrs/Wk</span>
+          </div>
+          <p class="rec-desc">Automate API gateway architecture reviews, incident post-mortems, and SLA handoffs with searchable AI transcripts, action items, and webhook integrations into Jira and Slack.</p>
+          <div class="rec-footer">
+            <span class="rec-price">Free Plan Available • B2B Teams</span>
+            <a href="https://fireflies.ai/?fpr=ramadan-f8b4db" target="_blank" rel="noopener sponsored" class="btn-primary">Try Fireflies.ai →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>AWS API Gateway vs Kong vs Apigee — 2026 FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What is the price difference between AWS API Gateway HTTP ($1/M) and REST ($3.50/M)? <span>+</span></summary>
+          <p>AWS API Gateway HTTP APIs cost $1.00 per million requests (71% cheaper on request fees) compared to $3.50 per million for REST APIs, plus $0.09/GB egress after 100 GB. Choose HTTP APIs for JWT auth and Lambda/ALB proxies; choose REST APIs only when you need AWS WAF integration, API key usage plans, or VTL request/response transformations.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When is Kong Konnect or Google Apigee worth it over AWS API Gateway? <span>+</span></summary>
+          <p>Kong Konnect and Google Apigee shine when managing multi-cloud APIs, hybrid Kubernetes clusters, monetization, or enterprise developer portals. To evaluate broader governance and LLM caching savings, compare your numbers in our <a href="api-management-platform-roi-calculator.html" class="inline-link">API Management Platform ROI Calculator</a> and <a href="llm-gateway-roi-calculator.html" class="inline-link">LLM Gateway ROI Calculator</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is a self-hosted API gateway actually cheaper than AWS, Kong, or Apigee? <span>+</span></summary>
+          <p>On infrastructure alone, yes—at high volume. On Total Cost of Ownership (TCO), rarely. Maintaining Kubernetes ingress, TLS certificates, distributed rate-limiting state, and on-call reliability typically consumes 30–80 senior engineering hours per month, dwarfing managed gateway fees.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Cross-Links to Other Calculators -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Explore More AI &amp; API ROI Calculators</h2>
+      </div>
+      <div class="partner-grid">
+        <a href="api-management-platform-roi-calculator.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <span class="rec-title">🛡️ API Management Platform ROI Calculator</span>
+          <p class="rec-desc" style="margin-top:0.5rem;">Quantify engineering hours reclaimed and LLM token savings from prompt caching &amp; governance.</p>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Open API Management Platform ROI Calculator →</span>
+        </a>
+        <a href="llm-gateway-roi-calculator.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <span class="rec-title">🔀 LLM Gateway ROI Calculator</span>
+          <p class="rec-desc" style="margin-top:0.5rem;">Model fallback routing, semantic caching, and multi-provider LLM cost reductions.</p>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Open LLM Gateway Calculator →</span>
+        </a>
+        <a href="index.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <span class="rec-title">⚡ All AI &amp; API ROI Calculators</span>
+          <p class="rec-desc" style="margin-top:0.5rem;">Browse the full AIROI.dev suite: ChatGPT vs API, CustomGPT, Fireflies, and Simplified.</p>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Back to All Calculators →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>⚡ AIROI.dev</strong> — <a href="index.html" style="color:#34d399;">Back to All AI ROI Calculators</a></div>
+      <div>2026 Independent AI &amp; API Gateway Pricing Benchmarks</div>
+    </div>
+  </footer>
+
+  <script>
+    const reqMillionsEl = document.getElementById("reqMillions");
+    const payloadKbEl = document.getElementById("payloadKb");
+    const engHoursEl = document.getElementById("engHours");
+    const engRateEl = document.getElementById("engRate");
+    const btnHttp = document.getElementById("btnHttp");
+    const btnRest = document.getElementById("btnRest");
+
+    let gatewayType = "http";
+
+    function fmtUsd(val) {
+      return "$" + Math.round(val).toLocaleString("en-US");
+    }
+
+    function setGatewayType(type) {
+      gatewayType = type;
+      btnHttp.classList.toggle("active", type === "http");
+      btnRest.classList.toggle("active", type === "rest");
+      document.getElementById("gatewayTypeVal").textContent =
+        type === "http" ? "HTTP ($1.00/M)" : "REST ($3.50/M)";
+      calcGatewayTco();
+    }
+
+    btnHttp.addEventListener("click", () => setGatewayType("http"));
+    btnRest.addEventListener("click", () => setGatewayType("rest"));
+
+    function calcGatewayTco() {
+      const reqM = parseFloat(reqMillionsEl.value);
+      const payloadKb = parseFloat(payloadKbEl.value);
+      const engHours = parseFloat(engHoursEl.value);
+      const engRate = parseFloat(engRateEl.value);
+
+      const totalGb = (reqM * 1_000_000 * payloadKb) / (1024 * 1024);
+      const billableGb = Math.max(0, totalGb - 100);
+      const awsEgress = billableGb * 0.09;
+      const baseEngCost = engHours * engRate;
+
+      // 1. AWS API Gateway HTTP ($1.00/M + egress + 15% ops)
+      const awsHttpInfra = reqM * 1.0 + awsEgress;
+      const awsHttpOps = baseEngCost * 0.15;
+      const awsHttpTco = awsHttpInfra + awsHttpOps;
+
+      // 2. AWS API Gateway REST ($3.50/M + egress + 20% ops)
+      const awsRestInfra = reqM * 3.5 + awsEgress;
+      const awsRestOps = baseEngCost * 0.20;
+      const awsRestTco = awsRestInfra + awsRestOps;
+
+      // 3. Kong Konnect ($150 base + $0.85/M + $0.06/GB + $120/25M compute + 35% ops)
+      const kongCompute = Math.ceil(reqM / 25) * 120;
+      const kongInfra = 150 + reqM * 0.85 + totalGb * 0.06 + kongCompute;
+      const kongOps = baseEngCost * 0.35;
+      const kongTco = kongInfra + kongOps;
+
+      // 4. Google Apigee ($500 base + $2.20/M + $0.08/GB after 100GB + 25% ops)
+      const apigeeInfra = 500 + reqM * 2.2 + billableGb * 0.08;
+      const apigeeOps = baseEngCost * 0.25;
+      const apigeeTco = apigeeInfra + apigeeOps;
+
+      // 5. Self-Hosted Gateway ($180 cluster + $65/20M compute + egress + 100% ops)
+      const selfCompute = 180 + Math.ceil(reqM / 20) * 65;
+      const selfInfra = selfCompute + awsEgress;
+      const selfOps = baseEngCost;
+      const selfTco = selfInfra + selfOps;
+
+      const models = [
+        { id: "Http", name: "AWS API Gateway HTTP ($1/M)", infra: awsHttpInfra, ops: awsHttpOps, tco: awsHttpTco },
+        { id: "Rest", name: "AWS API Gateway REST ($3.50/M)", infra: awsRestInfra, ops: awsRestOps, tco: awsRestTco },
+        { id: "Kong", name: "Kong Konnect (Hybrid)", infra: kongInfra, ops: kongOps, tco: kongTco },
+        { id: "Apigee", name: "Google Apigee", infra: apigeeInfra, ops: apigeeOps, tco: apigeeTco },
+        { id: "Self", name: "Self-Hosted Gateway (NGINX / Envoy)", infra: selfInfra, ops: selfOps, tco: selfTco }
+      ];
+
+      const maxTco = Math.max(...models.map(m => m.tco), 1);
+      const minModel = models.reduce((best, cur) => (cur.tco < best.tco ? cur : best), models[0]);
+
+      // Update input labels
+      document.getElementById("reqMillionsVal").textContent = `${reqM}M req/mo`;
+      document.getElementById("payloadKbVal").textContent = `${payloadKb} KB (${Math.round(totalGb).toLocaleString("en-US")} GB)`;
+      document.getElementById("engHoursVal").textContent = `${engHours} hrs/mo`;
+      document.getElementById("engRateVal").textContent = `$${engRate}/hr`;
+
+      // Highlight selected AWS Gateway mode vs Self-Hosted
+      const selectedAws = gatewayType === "http" ? models[0] : models[1];
+      const annualSavingsVsSelf = Math.max(0, (selfTco - selectedAws.tco) * 12);
+      const httpVsRestSavingsMo = awsRestTco - awsHttpTco;
+
+      document.getElementById("winnerLabel").textContent = `Lowest TCO Winner: ${minModel.name}`;
+      document.getElementById("annualSavingsBig").textContent = `${fmtUsd(annualSavingsVsSelf)}/yr saved`;
+      document.getElementById("roiSubtext").textContent =
+        `Annual TCO savings with ${selectedAws.name} (${fmtUsd(selectedAws.tco)}/mo) vs Self-Hosted (${fmtUsd(selfTco)}/mo).`;
+
+      document.getElementById("selectedAwsLabel").textContent =
+        gatewayType === "http" ? "Selected AWS HTTP TCO / Mo" : "Selected AWS REST TCO / Mo";
+      document.getElementById("selectedAwsTco").textContent = `${fmtUsd(selectedAws.tco)}/mo`;
+      document.getElementById("httpRestDelta").textContent =
+        gatewayType === "http"
+          ? `-${fmtUsd(httpVsRestSavingsMo)}/mo`
+          : `+${fmtUsd(httpVsRestSavingsMo)}/mo`;
+
+      // Update comparison bars
+      models.forEach(m => {
+        const pct = Math.max(6, Math.round((m.tco / maxTco) * 100));
+        document.getElementById(`barVal${m.id}`).textContent = `${fmtUsd(m.tco)}/mo`;
+        document.getElementById(`barFill${m.id}`).style.width = `${pct}%`;
+      });
+
+      // Render TCO breakdown table sorted by lowest TCO first
+      const sorted = [...models].sort((a, b) => a.tco - b.tco);
+      const tbody = document.getElementById("tcoTableBody");
+      tbody.innerHTML = sorted
+        .map((m, idx) => {
+          const isWinner = idx === 0;
+          const badge = isWinner ? '<span class="winner-pill">Lowest TCO</span>' : "";
+          return `<tr class="${isWinner ? "tco-row-winner" : ""}">
+            <td><strong>${m.name}</strong>${badge}</td>
+            <td class="mono">${fmtUsd(m.infra)}/mo</td>
+            <td class="mono">${fmtUsd(m.ops)}/mo</td>
+            <td class="mono" style="color:${isWinner ? "#34d399" : "#f8fafc"};">${fmtUsd(m.tco)}/mo</td>
+            <td class="mono">${fmtUsd(m.tco * 12)}/yr</td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    [reqMillionsEl, payloadKbEl, engHoursEl, engRateEl].forEach(el =>
+      el.addEventListener("input", calcGatewayTco)
+    );
+    calcGatewayTco();
+  </script>
+</body>
+</html>
