@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="DAP5OxbQWlkWg3E-838aTb4W8RP-yG6_Dae9UgvgcYU" />
+  <title>GPT-6 vs Claude 5.5 vs Gemini 4 API Cost Calculator (2026)</title>
+  <meta name="description" content="Compare GPT-6.2 Sol/Astra, Claude 5.5, Gemini 4 Carbon & DeepSeek V4 API costs (Dec 2026) with live token, prompt cache & 40% batch sliders." />
+  <link rel="canonical" href="https://luffy55ru.github.io/ai-roi-calculator/gpt-6-vs-claude-5-5-vs-gemini-4-api-cost-calculator.html" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AIROI.dev" />
+  <meta property="og:url" content="https://luffy55ru.github.io/ai-roi-calculator/gpt-6-vs-claude-5-5-vs-gemini-4-api-cost-calculator.html" />
+  <meta property="og:title" content="GPT-6 vs Claude 5.5 vs Gemini 4 API Cost Calculator (2026)" />
+  <meta property="og:description" content="Compare GPT-6.2 Sol/Astra, Claude 5.5, Gemini 4 Carbon & DeepSeek V4 API costs (Dec 2026) with live token, prompt cache & 40% batch sliders." />
+  <meta property="og:image" content="https://luffy55ru.github.io/ai-roi-calculator/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Large Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@AIROIdevyy" />
+  <meta name="twitter:title" content="GPT-6 vs Claude 5.5 vs Gemini 4 API Cost Calculator (2026)" />
+  <meta name="twitter:description" content="Compare GPT-6.2 Sol/Astra, Claude 5.5, Gemini 4 Carbon & DeepSeek V4 API costs (Dec 2026) with live token, prompt cache & 40% batch sliders." />
+  <meta name="twitter:image" content="https://luffy55ru.github.io/ai-roi-calculator/og-cover.png" />
+
+  <!-- Favicons for Google Search & Browsers -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--accent-emerald);
+      color: #6ee7b7;
+    }
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      position: relative;
+    }
+    .toggle-card.active {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--accent-emerald);
+    }
+    .toggle-switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+      background: #26334d;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+    .toggle-card.active .toggle-switch {
+      background: var(--accent-emerald);
+    }
+    .toggle-card.active .toggle-switch::after {
+      transform: translateX(20px);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 740px;
+    }
+    .pricing-table th,
+    .pricing-table td {
+      padding: 0.95rem 1.05rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .pricing-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .pricing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+    .model-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .tier-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "GPT-6.2 vs Claude 5.5 vs Gemini 4 vs DeepSeek V4 API Cost Calculator (Dec 2026)",
+        "url": "https://luffy55ru.github.io/ai-roi-calculator/gpt-6-vs-claude-5-5-vs-gemini-4-api-cost-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Interactive December 2026 LLM API cost calculator comparing GPT-6.2 Sol, GPT-6.2 Astra, GPT-6 Luna, Claude Sonnet 5.5, Claude Opus 5.5, Gemini 4 Carbon, Gemini 3.8 Flash, DeepSeek V4 Pro, and DeepSeek V4.1 Flash with prompt caching and a 40% background/batch window discount."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI ROI Calculators",
+            "item": "https://luffy55ru.github.io/ai-roi-calculator/index.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "GPT-6 vs Claude 5.5 vs Gemini 4 API Cost Calculator (2026)",
+            "item": "https://luffy55ru.github.io/ai-roi-calculator/gpt-6-vs-claude-5-5-vs-gemini-4-api-cost-calculator.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do GPT-6.2 Sol, Claude Sonnet 5.5, and Gemini 4 Carbon compare on API pricing in Dec 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All three workhorse flagship models—GPT-6.2 Sol, Claude Sonnet 5.5, and Gemini 4 Carbon—share identical December 2026 list pricing at $2.00 per 1M input tokens, $10.00 per 1M output tokens, and $0.10 per 1M cached input tokens (a 95% prompt cache discount)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should teams pay for GPT-6.2 Astra ($8/$40) vs. Claude Opus 5.5 ($4/$20)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Claude Opus 5.5 ($4.00 input / $20.00 output, $0.20 cached) costs exactly half as much as GPT-6.2 Astra ($8.00 input / $40.00 output, $0.40 cached). Teams typically reserve Astra for maximum-depth reasoning or high-stakes synthesis while routing heavy agentic coding and architectural tasks to Opus 5.5 or the $2/$10 flagship tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can DeepSeek V4.1 Flash and GPT-6 Luna save compared to $2/$10 flagships?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GPT-6 Luna ($0.10 input / $0.50 output) and DeepSeek V4.1 Flash ($0.15 input / $0.60 output, $0.003 cached) cut token bills by 92% to 95% compared to $2/$10 models. At high prompt cache hit rates, DeepSeek V4.1 Flash's $0.003/1M cached input rate drops context replay costs by 98%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 40% Background/Batch Window discount work in this calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enabling the Background/Batch Window toggle applies a 40% discount across input, cached input, and output rates for asynchronous workloads such as nightly evaluations, document indexing, and bulk classification."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-icon">⚡</span>
+        <span>AIROI<span style="color:#34d399;">.dev</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">All Calculators</a></li>
+        <li><a href="api-management-platform-roi-calculator.html">API ROI</a></li>
+        <li><a href="llm-gateway-roi-calculator.html">LLM Gateway</a></li>
+        <li><a href="claude-sonnet-vs-gpt-4o-api-cost-calculator.html">Sonnet vs GPT-4o</a></li>
+        <li><a href="deepseek-api-cost-calculator-2026.html">DeepSeek API</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://customgpt.ai/?fpr=ramadan-bf3619" target="_blank" rel="noopener sponsored" class="btn-primary">Try CustomGPT API →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="trust-pill">● Dec 2026 Frontier LLM API &amp; Prompt Cache Benchmark</div>
+    <h1>
+      GPT-6.2 vs Claude 5.5 vs Gemini 4<br />
+      <span class="gradient-text">vs DeepSeek V4 API Cost Calculator (Dec 2026)</span>
+    </h1>
+    <p>
+      Calculate exact monthly and annual API bills across 9 December 2026 models—from <strong>GPT-6.2 Astra ($8/$40)</strong> and <strong>Claude Opus 5.5 ($4/$20)</strong> to the <strong>$2/$10 flagship tier</strong> (<strong>GPT-6.2 Sol</strong>, <strong>Claude Sonnet 5.5</strong>, <strong>Gemini 4 Carbon</strong>) and ultra-low-cost <strong>DeepSeek V4</strong> &amp; <strong>GPT-6 Luna</strong>.
+    </p>
+  </section>
+
+  <main class="container">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Configure Your Dec 2026 Token Workload</h2>
+            <p class="card-subtitle">Adjust monthly input/output tokens, prompt cache hit rate, and the 40% batch discount.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" aria-label="Workload Presets">
+          <button type="button" class="preset-btn" data-in="15" data-out="4" data-cache="25" data-batch="0">Startup (15M / 4M)</button>
+          <button type="button" class="preset-btn active" data-in="50" data-out="15" data-cache="40" data-batch="0">SaaS Prod (50M / 15M)</button>
+          <button type="button" class="preset-btn" data-in="200" data-out="40" data-cache="75" data-batch="0">RAG Agent (200M / 40M)</button>
+          <button type="button" class="preset-btn" data-in="350" data-out="90" data-cache="60" data-batch="1">Nightly Batch (350M / 90M)</button>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Monthly Input Tokens (Millions)</span>
+            <span id="inputTokensVal" class="control-value">50M tokens</span>
+          </div>
+          <input type="range" id="inputTokens" min="1" max="500" step="1" value="50" />
+          <div class="range-hints">
+            <span>1M</span>
+            <span>250M</span>
+            <span>500M</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Monthly Output Tokens (Millions)</span>
+            <span id="outputTokensVal" class="control-value">15M tokens</span>
+          </div>
+          <input type="range" id="outputTokens" min="1" max="200" step="1" value="15" />
+          <div class="range-hints">
+            <span>1M</span>
+            <span>100M</span>
+            <span>200M</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Prompt Cache Hit Rate (%)</span>
+            <span id="cacheHitVal" class="control-value">40% hits</span>
+          </div>
+          <input type="range" id="cacheHit" min="0" max="90" step="5" value="40" />
+          <div class="range-hints">
+            <span>0% (No Cache)</span>
+            <span>45%</span>
+            <span>90% (Heavy RAG)</span>
+          </div>
+        </div>
+
+        <div class="control-group" style="margin-bottom:0.25rem;">
+          <label id="batchToggleCard" class="toggle-card" for="batchMode">
+            <div>
+              <div style="font-weight:700; font-size:0.94rem; color:var(--text-primary);">Background / Batch Window (40% Discount)</div>
+              <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.15rem;">Applies a 40% off-peak / async queue discount across all input and output billing.</div>
+            </div>
+            <input type="checkbox" id="batchMode" style="position:absolute; opacity:0; pointer-events:none;" />
+            <span class="toggle-switch" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-highlight">
+          <div class="result-label">$2/$10 Flagship Tier vs. DeepSeek V4 Pro</div>
+          <div id="headlineDelta" class="result-big-number">$149.30/mo</div>
+          <p id="deltaSubtext" class="result-subtext">
+            GPT-6.2 Sol, Claude Sonnet 5.5 &amp; Gemini 4 Carbon each cost $212.00/mo vs. DeepSeek V4 Pro ($62.70/mo).
+          </p>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-box-label">Lowest-Cost Model</div>
+            <div id="cheapestModelBox" class="metric-box-val" style="color:#34d399;">GPT-6 Luna: $12.50</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">Max Annual Savings vs. Astra</div>
+            <div id="annualSavingsBox" class="metric-box-val" style="color:#93c5fd;">$10,026/yr</div>
+          </div>
+        </div>
+
+        <div id="modelBarList" class="model-bar-list" style="margin-bottom:1.15rem;"></div>
+
+        <div class="rec-card" style="border-color:var(--accent-emerald);">
+          <div class="rec-top">
+            <span class="rec-title">CustomGPT.ai — Managed RAG &amp; API Platform</span>
+            <span class="rec-badge">Cut Token Bills</span>
+          </div>
+          <p class="rec-desc">Eliminate high input-token RAG bills and prompt-caching boilerplate. Deploy citation-backed knowledge APIs with built-in anti-hallucination guardrails.</p>
+          <div class="rec-footer">
+            <span class="rec-price">Starts $89/mo • REST API Included</span>
+            <a href="https://customgpt.ai/?fpr=ramadan-bf3619" target="_blank" rel="noopener sponsored" class="btn-primary">Try CustomGPT.ai →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Live 9-Model API Cost Breakdown (Dec 2026 Rates)</h2>
+        <p style="color:var(--text-secondary);">Side-by-side per-1M token pricing across GPT-6.2, Claude 5.5, Gemini 4 / 3.8, and DeepSeek V4 with cached input rates and optional 40% Background/Batch Window savings.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Input / 1M</th>
+              <th>Cached / 1M</th>
+              <th>Output / 1M</th>
+              <th>Monthly Bill</th>
+              <th>Annual Bill</th>
+              <th>vs. $2/$10 Flagship</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Recommended AI Stack to Cut Token Spend &amp; Ship Faster</h2>
+        <p style="color:var(--text-secondary);">Offload repetitive RAG lookups and content workflows from raw frontier API tokens into predictable platforms.</p>
+      </div>
+      <div class="partner-grid">
+        <div class="rec-card" style="margin-top:0; border-color:var(--accent-emerald);">
+          <div class="rec-top">
+            <span class="rec-title">⚡ CustomGPT.ai</span>
+            <span class="rec-badge">Managed RAG API</span>
+          </div>
+          <p class="rec-desc">Skip months of custom vector DB, chunking, and prompt-cache plumbing. Connect company docs via REST API with strict source citations and predictable monthly billing.</p>
+          <div class="rec-footer">
+            <span class="rec-price">Starts $89/mo • 7-Day Free Trial</span>
+            <a href="https://customgpt.ai/?fpr=ramadan-bf3619" target="_blank" rel="noopener sponsored" class="btn-primary">Launch CustomGPT.ai →</a>
+          </div>
+        </div>
+
+        <div class="rec-card" style="margin-top:0;">
+          <div class="rec-top">
+            <span class="rec-title">🎨 Simplified AI</span>
+            <span class="rec-badge">Content &amp; Ops Suite</span>
+          </div>
+          <p class="rec-desc">Replace ad-hoc GPT-6.2 and Claude 5.5 copywriting scripts with an all-in-one AI writing, design, video, and social publishing workspace.</p>
+          <div class="rec-footer">
+            <span class="rec-price">All-in-One AI Workspace</span>
+            <a href="https://simplified.com?fpr=ramadan-b1d241" target="_blank" rel="noopener sponsored" class="btn-primary">Try Simplified AI →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>GPT-6.2, Claude 5.5, Gemini 4 &amp; DeepSeek V4 Pricing FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why do GPT-6.2 Sol, Claude Sonnet 5.5, and Gemini 4 Carbon all cost $2/$10? <span>+</span></summary>
+          <p>By December 2026, OpenAI, Anthropic, and Google converged on a standardized $2.00 input / $10.00 output / $0.10 cached input per 1M tokens price point for their primary production workhorse models—making prompt caching hit rates, latency, and ecosystem tooling the main differentiators at this tier.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does Claude Opus 5.5 ($4/$20) compare to GPT-6.2 Astra ($8/$40)? <span>+</span></summary>
+          <p>Claude Opus 5.5 ($4.00 input / $20.00 output, $0.20 cached) is priced at exactly 50% of GPT-6.2 Astra ($8.00 input / $40.00 output, $0.40 cached). Most engineering teams route high-volume reasoning to Opus 5.5 or the $2/$10 tier and reserve Astra for selective deep-reasoning fallback.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is DeepSeek V4.1 Flash or GPT-6 Luna cheaper with heavy prompt caching? <span>+</span></summary>
+          <p>At 0% cache hits, GPT-6 Luna ($0.10/$0.50) edges out DeepSeek V4.1 Flash ($0.15/$0.60). However, DeepSeek V4.1 Flash offers an ultra-low $0.003/1M cached input rate (98% off), making it highly competitive on input-heavy RAG and agent loops with 75%+ cache hit rates.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What workloads qualify for the 40% Background/Batch Window discount? <span>+</span></summary>
+          <p>Asynchronous pipelines that do not require sub-second streaming—such as overnight data enrichment, batch classification, regression evals, and synthetic dataset generation—can use Background/Batch windows to cut API spend by 40%.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Explore More AI &amp; LLM API Cost Calculators</h2>
+      </div>
+      <div class="partner-grid">
+        <a href="api-management-platform-roi-calculator.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">🛡️ API Management Platform ROI Calculator</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Quantify engineering hours saved on gateways alongside LLM token caching &amp; governance ROI.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Open Calculator →</span>
+        </a>
+        <a href="llm-gateway-roi-calculator.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">🔀 LLM Gateway &amp; Prompt Caching ROI Calculator</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Compare LiteLLM vs Portkey vs Helicone semantic caching and smart model fallback savings.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Open Calculator →</span>
+        </a>
+        <a href="claude-sonnet-vs-gpt-4o-api-cost-calculator.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">⚖️ Claude Sonnet vs GPT-4o API Cost Calculator</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Compare legacy Claude 3.7 Sonnet, GPT-4o, Gemini 2.5 Pro, and DeepSeek R1 token rates.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Open Calculator →</span>
+        </a>
+        <a href="deepseek-api-cost-calculator-2026.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">🐋 DeepSeek API Cost Calculator (2026)</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Benchmark DeepSeek cache hits, off-peak pricing, and token ratios against OpenAI &amp; Anthropic.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">Open Calculator →</span>
+        </a>
+        <a href="index.html" class="partner-card" style="text-decoration:none; color:inherit;">
+          <div>
+            <span class="rec-title">⚡ All AI Stack &amp; API ROI Calculators</span>
+            <p class="rec-desc" style="margin-top:0.5rem;">Browse the full suite of LLM API cost, RAG build-vs-buy, and AI SaaS ROI benchmarks.</p>
+          </div>
+          <span style="color:#34d399; font-weight:700; font-size:0.85rem;">View All Calculators →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>⚡ AIROI.dev</strong> — <a href="index.html" style="color:#34d399;">Back to All AI ROI Calculators</a></div>
+      <div>2026 Independent LLM &amp; API Pricing Benchmarks</div>
+    </div>
+  </footer>
+
+  <script>
+    const MODELS = [
+      {
+        id: "gpt62-astra",
+        name: "GPT-6.2 Astra",
+        provider: "OpenAI",
+        tier: "Frontier",
+        inputRate: 8.00,
+        outputRate: 40.00,
+        cachedRate: 0.40,
+        color: "linear-gradient(90deg, #f43f5e, #fb7185)"
+      },
+      {
+        id: "claude-opus-55",
+        name: "Claude Opus 5.5",
+        provider: "Anthropic",
+        tier: "Reasoning",
+        inputRate: 4.00,
+        outputRate: 20.00,
+        cachedRate: 0.20,
+        color: "linear-gradient(90deg, #f59e0b, #f97316)"
+      },
+      {
+        id: "gpt62-sol",
+        name: "GPT-6.2 Sol",
+        provider: "OpenAI",
+        tier: "Flagship",
+        inputRate: 2.00,
+        outputRate: 10.00,
+        cachedRate: 0.10,
+        color: "linear-gradient(90deg, #6366f1, #3b82f6)"
+      },
+      {
+        id: "claude-sonnet-55",
+        name: "Claude Sonnet 5.5",
+        provider: "Anthropic",
+        tier: "Flagship",
+        inputRate: 2.00,
+        outputRate: 10.00,
+        cachedRate: 0.10,
+        color: "linear-gradient(90deg, #8b5cf6, #ec4899)"
+      },
+      {
+        id: "gemini-4-carbon",
+        name: "Gemini 4 Carbon",
+        provider: "Google",
+        tier: "Flagship",
+        inputRate: 2.00,
+        outputRate: 10.00,
+        cachedRate: 0.10,
+        color: "linear-gradient(90deg, #3b82f6, #06b6d4)"
+      },
+      {
+        id: "gemini-38-flash",
+        name: "Gemini 3.8 Flash",
+        provider: "Google",
+        tier: "Speed",
+        inputRate: 0.75,
+        outputRate: 3.75,
+        cachedRate: null,
+        color: "linear-gradient(90deg, #0ea5e9, #38bdf8)"
+      },
+      {
+        id: "deepseek-v4-pro",
+        name: "DeepSeek V4 Pro",
+        provider: "DeepSeek",
+        tier: "Value Pro",
+        inputRate: 0.66,
+        outputRate: 1.98,
+        cachedRate: null,
+        color: "linear-gradient(90deg, #10b981, #14b8a6)"
+      },
+      {
+        id: "deepseek-v41-flash",
+        name: "DeepSeek V4.1 Flash",
+        provider: "DeepSeek",
+        tier: "Ultra-Cache",
+        inputRate: 0.15,
+        outputRate: 0.60,
+        cachedRate: 0.003,
+        color: "linear-gradient(90deg, #22c55e, #10b981)"
+      },
+      {
+        id: "gpt6-luna",
+        name: "GPT-6 Luna",
+        provider: "OpenAI",
+        tier: "Nano",
+        inputRate: 0.10,
+        outputRate: 0.50,
+        cachedRate: null,
+        color: "linear-gradient(90deg, #34d399, #6ee7b7)"
+      }
+    ];
+
+    const inputSlider = document.getElementById("inputTokens");
+    const outputSlider = document.getElementById("outputTokens");
+    const cacheSlider = document.getElementById("cacheHit");
+    const batchCheckbox = document.getElementById("batchMode");
+    const batchToggleCard = document.getElementById("batchToggleCard");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+
+    function formatMoney(val) {
+      return "$" + val.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatRate(val) {
+      if (val === null) return "—";
+      return "$" + (val < 0.01 ? val.toFixed(3) : val.toFixed(2));
+    }
+
+    function calculateModelCost(model, inputM, outputM, cachePct, isBatch) {
+      const batchFactor = isBatch ? 0.60 : 1.0;
+      const effectiveCachedRate = model.cachedRate !== null ? model.cachedRate : model.inputRate;
+      const effectiveInputRate = model.inputRate * (1 - cachePct) + effectiveCachedRate * cachePct;
+      const inputCost = inputM * effectiveInputRate * batchFactor;
+      const outputCost = outputM * model.outputRate * batchFactor;
+      return {
+        inputCost,
+        outputCost,
+        total: inputCost + outputCost
+      };
+    }
+
+    function updateCalculator() {
+      const inputM = parseFloat(inputSlider.value);
+      const outputM = parseFloat(outputSlider.value);
+      const cachePct = parseFloat(cacheSlider.value) / 100;
+      const isBatch = batchCheckbox.checked;
+
+      batchToggleCard.classList.toggle("active", isBatch);
+
+      document.getElementById("inputTokensVal").textContent = `${inputM}M tokens`;
+      document.getElementById("outputTokensVal").textContent = `${outputM}M tokens`;
+      document.getElementById("cacheHitVal").textContent = `${Math.round(cachePct * 100)}% hits`;
+
+      const results = MODELS.map(model => {
+        const cost = calculateModelCost(model, inputM, outputM, cachePct, isBatch);
+        return { ...model, ...cost };
+      });
+
+      const flagship = results.find(r => r.id === "gpt62-sol");
+      const astra = results.find(r => r.id === "gpt62-astra");
+      const opus = results.find(r => r.id === "claude-opus-55");
+      const deepseekPro = results.find(r => r.id === "deepseek-v4-pro");
+      const cheapest = results.reduce((min, cur) => (cur.total < min.total ? cur : min), results[0]);
+      const maxBill = Math.max(...results.map(r => r.total), 1);
+
+      const flagshipVsDeepseek = flagship.total - deepseekPro.total;
+      const maxSavingsMo = Math.max(0, astra.total - cheapest.total);
+
+      const headlineDelta = document.getElementById("headlineDelta");
+      if (flagshipVsDeepseek >= 0) {
+        headlineDelta.textContent = `Save ${formatMoney(flagshipVsDeepseek)}/mo`;
+        document.getElementById("deltaSubtext").textContent =
+          `GPT-6.2 Sol, Claude Sonnet 5.5 & Gemini 4 Carbon each run ${formatMoney(flagship.total)}/mo vs. DeepSeek V4 Pro (${formatMoney(deepseekPro.total)}/mo) and Opus 5.5 (${formatMoney(opus.total)}/mo).`;
+      } else {
+        headlineDelta.textContent = `Flagships save ${formatMoney(Math.abs(flagshipVsDeepseek))}/mo`;
+        document.getElementById("deltaSubtext").textContent =
+          `At ${Math.round(cachePct * 100)}% prompt cache hits, $2/$10 flagships (${formatMoney(flagship.total)}/mo) beat DeepSeek V4 Pro (${formatMoney(deepseekPro.total)}/mo).`;
+      }
+
+      document.getElementById("cheapestModelBox").textContent = `${cheapest.name}: ${formatMoney(cheapest.total)}`;
+      document.getElementById("annualSavingsBox").textContent = `${formatMoney(maxSavingsMo * 12)}/yr`;
+
+      const barList = document.getElementById("modelBarList");
+      barList.innerHTML = results.map(item => {
+        const widthPct = Math.max(4, Math.round((item.total / maxBill) * 100));
+        const vsFlagshipPct = flagship.total > 0 ? Math.round(((flagship.total - item.total) / flagship.total) * 100) : 0;
+        const badgeText = item.inputRate === 2.00 && item.outputRate === 10.00
+          ? "$2/$10 Tier"
+          : (vsFlagshipPct >= 0 ? `${vsFlagshipPct}% less` : `${Math.abs(vsFlagshipPct)}% more`);
+        return `
+          <div class="model-bar-item">
+            <div class="model-bar-header">
+              <span>${item.name} <span style="color:var(--text-muted); font-weight:500; font-size:0.78rem;">(${badgeText})</span></span>
+              <span class="mono" style="color:#f8fafc;">${formatMoney(item.total)}/mo</span>
+            </div>
+            <div class="model-bar-track">
+              <div class="model-bar-fill" style="width:${widthPct}%; background:${item.color};"></div>
+            </div>
+            <div class="model-meta">In: ${formatMoney(item.inputCost)} • Out: ${formatMoney(item.outputCost)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const tbody = document.getElementById("comparisonTableBody");
+      const factor = isBatch ? 0.60 : 1.0;
+      tbody.innerHTML = results.map(item => {
+        const diff = flagship.total - item.total;
+        const isBaselineTier = item.inputRate === 2.00 && item.outputRate === 10.00;
+        const diffLabel = isBaselineTier
+          ? "Baseline"
+          : (diff >= 0 ? `-${formatMoney(diff)}/mo` : `+${formatMoney(Math.abs(diff))}/mo`);
+        const diffColor = isBaselineTier ? "#94a3b8" : (diff >= 0 ? "#34d399" : "#f43f5e");
+        const cachedDisp = item.cachedRate !== null ? formatRate(item.cachedRate * factor) : "—";
+        return `
+          <tr>
+            <td><strong>${item.name}</strong><span class="tier-pill">${item.tier}</span><div class="model-meta">${item.provider}</div></td>
+            <td class="mono">${formatRate(item.inputRate * factor)}</td>
+            <td class="mono" style="color:#6ee7b7;">${cachedDisp}</td>
+            <td class="mono">${formatRate(item.outputRate * factor)}</td>
+            <td class="mono" style="color:#f8fafc;">${formatMoney(item.total)}</td>
+            <td class="mono" style="color:#93c5fd;">${formatMoney(item.total * 12)}</td>
+            <td class="mono" style="color:${diffColor};">${diffLabel}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        inputSlider.value = btn.dataset.in;
+        outputSlider.value = btn.dataset.out;
+        cacheSlider.value = btn.dataset.cache;
+        batchCheckbox.checked = btn.dataset.batch === "1";
+        updateCalculator();
+      });
+    });
+
+    [inputSlider, outputSlider, cacheSlider].forEach(el => {
+      el.addEventListener("input", () => {
+        presetBtns.forEach(b => b.classList.remove("active"));
+        updateCalculator();
+      });
+    });
+
+    batchCheckbox.addEventListener("change", () => {
+      presetBtns.forEach(b => b.classList.remove("active"));
+      updateCalculator();
+    });
+
+    updateCalculator();
+  </script>
+</body>
+</html>

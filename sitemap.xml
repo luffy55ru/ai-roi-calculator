@@ -120,4 +120,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
+  <url>
+    <loc>https://luffy55ru.github.io/ai-roi-calculator/gpt-6-vs-claude-5-5-vs-gemini-4-api-cost-calculator.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://luffy55ru.github.io/ai-roi-calculator/submagic-vs-descript-pricing-calculator.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
 </urlset>

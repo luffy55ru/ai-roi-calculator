@@ -1,17 +1,19 @@
 # ⚡ AIROI.dev — 2026 AI Subscription vs. API Cost & Automation ROI Calculator Suite
 
-**Live Interactive Web App (20 Free Calculators, 100% Client-Side, No Signup):**
+**Live Interactive Web App (22 Free Calculators, 100% Client-Side, No Signup):**
 👉 **[https://luffy55ru.github.io/ai-roi-calculator/](https://luffy55ru.github.io/ai-roi-calculator/)**
 
-AIROI.dev helps developers, creators, and B2B teams audit $20–$200/month AI subscriptions, count live LLM tokens across GPT-4o, Claude 3.7 Sonnet, Gemini 2.5 Pro/Flash, and DeepSeek R1/V3, compare API Gateways & LLM Gateways, and calculate exact automation ROI in 30 seconds.
+AIROI.dev helps developers, creators, and B2B teams audit $20–$200/month AI subscriptions, count live LLM tokens across GPT-6.2, Claude 5.5, Gemini 4, and DeepSeek V4, compare API Gateways & LLM Gateways, and calculate exact automation ROI in 30 seconds.
 
 ---
 
-## 🧮 Complete Suite of 20 Interactive 2026 Calculators
+## 🧮 Complete Suite of 22 Interactive 2026 Calculators
 
 | Category | Interactive Calculator | What It Calculates |
 | :--- | :--- | :--- |
 | **Core Hub** | **[4-in-1 AI Cost & Automation ROI Hub](https://luffy55ru.github.io/ai-roi-calculator/)** | Subscription vs. API audit, LLM comparator, B2B labor ROI & 3-click stack finder |
+| **Dec 2026 Frontier** | **[GPT-6.2 vs. Claude 5.5 vs. Gemini 4 API Cost Calculator](https://luffy55ru.github.io/ai-roi-calculator/gpt-6-vs-claude-5-5-vs-gemini-4-api-cost-calculator.html)** | 9-model Dec 2026 comparison (GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4) + 40% Batch/Cache |
+| **Video Comparison** | **[Submagic vs. Descript Pricing & ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/submagic-vs-descript-pricing-calculator.html)** | Submagic Starter/Pro vs. Descript per-seat plans & $45/clip freelance editors |
 | **API ROI** | **[API Management Platform ROI Calculator (2026)](https://luffy55ru.github.io/ai-roi-calculator/api-management-platform-roi-calculator.html)** | Gateway engineering hours, prompt caching & LLM routing payback days |
 | **LLM Gateway** | **[LLM Gateway & Prompt Caching ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/llm-gateway-roi-calculator.html)** | LiteLLM vs. Portkey vs. Helicone semantic cache hits, fallback routing & DevOps ROI |
 | **API Gateways** | **[AWS API Gateway vs. Kong vs. Apigee Cost Calculator](https://luffy55ru.github.io/ai-roi-calculator/aws-api-gateway-vs-kong-vs-apigee-cost-calculator.html)** | Monthly HTTP ($1/M) vs. REST ($3.50/M) vs. Kong Konnect vs. Apigee TCO |
