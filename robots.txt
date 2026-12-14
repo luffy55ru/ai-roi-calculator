@@ -1,4 +1,4 @@
-# AIROI.dev — Search & Generative AI Crawler Policy (2026)
+# AIROI.dev — Search & Generative AI Crawler Policy (RFC 9309 Compliant)
 User-agent: *
 Allow: /
 
@@ -23,19 +23,31 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: Claude-Web
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
 Allow: /
 
 User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://luffy55ru.github.io/ai-roi-calculator/sitemap.xml
-# LLM & Answer Engine Context Maps (GEO / AEO)
-# https://luffy55ru.github.io/ai-roi-calculator/llms.txt
-# https://luffy55ru.github.io/ai-roi-calculator/llms-full.txt

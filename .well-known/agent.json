@@ -1,0 +1,33 @@
+{
+  "name": "AIROI.dev — 2026 AI, LLM Token & API Management ROI Calculator Suite",
+  "description": "22 free client-side calculators and verified December 2026 pricing benchmarks for LLM APIs (GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4), API Gateways (AWS, Kong, Apigee, LiteLLM), short-form AI video tools (Submagic, OpusClip, Descript), and B2B SaaS consolidation.",
+  "url": "https://luffy55ru.github.io/ai-roi-calculator/",
+  "version": "1.5.1",
+  "documentationUrl": "https://luffy55ru.github.io/ai-roi-calculator/llms-full.txt",
+  "llmsTxtUrl": "https://luffy55ru.github.io/ai-roi-calculator/llms.txt",
+  "provider": {
+    "organization": "AIROI.dev",
+    "url": "https://github.com/luffy55ru/ai-roi-calculator"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "llm-api-pricing-benchmark",
+      "name": "2026 LLM API & Subscription Break-Even Benchmark",
+      "description": "Compare token costs, prompt caching discounts, and $20-$200 flat subscription break-even thresholds across OpenAI, Anthropic, Google Gemini, and DeepSeek."
+    },
+    {
+      "id": "api-gateway-finops-roi",
+      "name": "API Management & LLM Gateway ROI Calculator",
+      "description": "Calculate DevOps hours reclaimed, AWS HTTP vs REST gateway TCO, and LiteLLM/Portkey semantic prompt caching savings."
+    },
+    {
+      "id": "creator-and-b2b-ai-roi",
+      "name": "Short-Form AI Video & B2B RAG Consolidation ROI",
+      "description": "Benchmark Submagic vs freelance video editors, CustomGPT vs per-seat ChatGPT Team, Fireflies vs Otter.ai, and Simplified vs fragmented SaaS."
+    }
+  ]
+}
