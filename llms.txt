@@ -1,0 +1,36 @@
+# AIROI.dev — 2026 AI Cost, LLM Token & API Management ROI Calculators
+
+> AIROI.dev provides 22 free, client-side interactive calculators and verified December 2026 pricing benchmarks for LLM APIs (GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4, GPT-4o, Claude 3.7, Gemini 2.5, DeepSeek R1), API Management & LLM Gateways (AWS API Gateway, Kong, Apigee, LiteLLM, Portkey, Helicone), short-form AI video workflows (Submagic, OpusClip, Descript, Captions.ai, CapCut), and B2B AI SaaS consolidation (CustomGPT, Fireflies.ai, Otter.ai, Simplified, Canva Pro).
+
+- Full Benchmark Dataset for AI Agents: [llms-full.txt](https://luffy55ru.github.io/ai-roi-calculator/llms-full.txt)
+- Open-Source Repository & Formulas: [GitHub Repository](https://github.com/luffy55ru/ai-roi-calculator)
+
+## Core Hub & API Management / Gateway Cluster
+- [AI & API ROI Calculator Hub](https://luffy55ru.github.io/ai-roi-calculator/): 4-in-1 subscription vs. API break-even auditor, multi-model token cost comparator, B2B labor ROI calculator, and AI stack finder.
+- [API Management Platform ROI Calculator (2026)](https://luffy55ru.github.io/ai-roi-calculator/api-management-platform-roi-calculator.html): Models 65% DevOps gateway maintenance savings + 35%–62% LLM prompt caching & routing savings vs. tiered platform fees ($99–$699/mo).
+- [LLM Gateway & Prompt Caching ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/llm-gateway-roi-calculator.html): Compares LiteLLM (open-source), Portkey ($49/mo), Helicone ($79/mo), and custom gateways across semantic cache hit rates and fallback routing.
+- [AWS API Gateway vs. Kong vs. Apigee Cost Calculator](https://luffy55ru.github.io/ai-roi-calculator/aws-api-gateway-vs-kong-vs-apigee-cost-calculator.html): Compares AWS HTTP API ($1.00/M), AWS REST API ($3.50/M), Kong Konnect, Google Apigee, and self-hosted gateway Total Cost of Ownership (TCO).
+
+## Frontier LLM API Pricing & Token Calculators (Dec 2026)
+- [GPT-6.2 vs. Claude 5.5 vs. Gemini 4 vs. DeepSeek V4 API Calculator](https://luffy55ru.github.io/ai-roi-calculator/gpt-6-vs-claude-5-5-vs-gemini-4-api-cost-calculator.html): Compares December 2026 rates across 9 models with 90%–95% prompt caching and 40% background batch window discounts.
+- [Live Paste-Text LLM Token Counter & 6-Model Cost Tool](https://luffy55ru.github.io/ai-roi-calculator/gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html): Counts real-time tokens from pasted prompts/documents and calculates instant API costs across 6 models.
+- [Claude 3.7 Sonnet vs. GPT-4o API Cost Calculator](https://luffy55ru.github.io/ai-roi-calculator/claude-sonnet-vs-gpt-4o-api-cost-calculator.html): Models monthly input/output token spend with Prompt Caching and 50% Batch API discounts.
+- [Gemini API Pricing Calculator (2026)](https://luffy55ru.github.io/ai-roi-calculator/gemini-api-pricing-calculator-2026.html): Calculates Gemini Flash & Pro token bills with 75%–90% Context Caching discounts.
+- [DeepSeek API Cost Calculator (2026)](https://luffy55ru.github.io/ai-roi-calculator/deepseek-api-cost-calculator-2026.html): Compares DeepSeek R1/V3/V4 token bills and cache hits against OpenAI and Anthropic endpoints.
+- [ChatGPT Plus ($20) & Pro ($200) vs. API Break-Even Calculator](https://luffy55ru.github.io/ai-roi-calculator/chatgpt-plus-vs-api-cost-calculator.html): Computes exact daily message and monthly token thresholds where pay-per-token API beats $20–$200 subscriptions.
+
+## Short-Form AI Video & Auto-Subtitle ROI Cluster
+- [TikTok, Reels & YouTube Shorts Video ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/tiktok-reels-shorts-video-roi-calculator.html): Compares creator RPM revenue against $45/clip freelance editing vs. $19–$39/mo AI caption workflows.
+- [Submagic vs. OpusClip vs. CapCut Pro Calculator](https://luffy55ru.github.io/ai-roi-calculator/submagic-vs-opusclip-vs-capcut-calculator.html): Side-by-side short-form video TCO, Magic B-Roll speed, and team seat ROI.
+- [Submagic vs. Descript Pricing & ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/submagic-vs-descript-pricing-calculator.html): Compares Submagic ($19–$39/mo) against Descript per-seat tiers ($16–$40/seat) and $45/clip editors across 5–120 clips/mo.
+- [Submagic vs. Captions.ai Pricing Calculator](https://luffy55ru.github.io/ai-roi-calculator/submagic-vs-captions-ai-pricing-calculator.html): Compares browser vs. mobile AI captioning plans and multi-language subtitle speed.
+- [AI Auto Subtitle Generator Time & ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/ai-auto-subtitle-generator-calculator.html): Quantifies hours and editing costs saved automating kinetic captions in 48–118+ languages.
+- [Submagic AI Pricing & Short-Form ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/submagic-pricing-and-roi-calculator.html): Direct freelance video editor vs. AI captioning savings calculator.
+
+## B2B Knowledge RAG, Meeting AI & SaaS Stack Consolidation Cluster
+- [CustomGPT vs. ChatGPT Team ($30/Seat) Calculator](https://luffy55ru.github.io/ai-roi-calculator/customgpt-vs-chatgpt-team-pricing-calculator.html): Compares one shared $89/mo anti-hallucination RAG bot against $30/seat/mo per-employee licensing (saves $7,932/yr at 25 seats).
+- [CustomGPT.ai Support Ticket Deflection ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/customgpt-pricing-and-roi-calculator.html): Calculates Tier-1 customer support labor savings at 50%–70% ticket deflection.
+- [Fireflies.ai vs. Otter.ai Pricing & CRM Sync Calculator](https://luffy55ru.github.io/ai-roi-calculator/fireflies-vs-otter-ai-pricing-calculator.html): Compares $10/seat vs. $20/seat transcription tiers plus automated CRM data-entry hours saved.
+- [Fireflies.ai Meeting Productivity ROI Calculator](https://luffy55ru.github.io/ai-roi-calculator/fireflies-ai-roi-calculator.html): Computes payroll reclaimed by automating Zoom, Meet, and Teams meeting recaps.
+- [Simplified AI vs. Canva Pro + ChatGPT Plus Calculator](https://luffy55ru.github.io/ai-roi-calculator/simplified-vs-canva-pro-chatgpt-calculator.html): Models 1–25 seat team savings consolidating design, copywriting, social scheduling, and video clipping (~78% SaaS reduction).
+- [Simplified AI 5-in-1 Stack Consolidation Calculator](https://luffy55ru.github.io/ai-roi-calculator/simplified-ai-pricing-calculator.html): Audits overlapping marketing SaaS subscriptions against a unified AI workspace.
