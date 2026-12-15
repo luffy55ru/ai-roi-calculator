@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;" />
   <meta name="google-site-verification" content="DAP5OxbQWlkWg3E-838aTb4W8RP-yG6_Dae9UgvgcYU" />
   <title>Live LLM Token Counter & API Cost Calculator (2026) [Free]</title>
   <meta name="description" content="Paste any prompt or document to count tokens live and compare 2026 API costs across OpenAI, Claude, Gemini & DeepSeek. 100% client-side." />
@@ -13,15 +15,11 @@
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
   <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-192x192.png" />
   <link rel="manifest" href="site.webmanifest" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" href="styles.css" as="style" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link rel="preload" href="styles.css" as="style" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" /></noscript></noscript>
+<link rel="preload" href="styles.css" as="style" />
+<noscript><link rel="preload" href="styles.css" as="style" />
+</noscript>
   <link rel="stylesheet" href="styles.css" />
 
   <style>
@@ -189,13 +187,14 @@
   </script>
   <link rel="alternate" type="text/markdown" href="llms.txt" title="AI & LLM Context Index (GEO)" />
   <script type="application/ld+json" id="airoi-entity-graph">
-  {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://luffy55ru.github.io/ai-roi-calculator/#org","name":"AIROI.dev","url":"https://luffy55ru.github.io/ai-roi-calculator/","logo":{"@type":"ImageObject","url":"https://luffy55ru.github.io/ai-roi-calculator/favicon-192x192.png"},"description":"Independent AI, LLM API Token & B2B SaaS FinOps Benchmark Suite.","sameAs":["https://github.com/luffy55ru/ai-roi-calculator","https://x.com/AIROIdevyy","https://dev.to/airoi"]},{"@type":"Person","@id":"https://luffy55ru.github.io/ai-roi-calculator/#author","name":"AIROI.dev FinOps & AI Benchmark Team","url":"https://github.com/luffy55ru/ai-roi-calculator","jobTitle":"Cloud & AI Cost Systems Engineering","worksFor":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"}},{"@type":"WebPage","@id":"https://luffy55ru.github.io/ai-roi-calculator/gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html#webpage","url":"https://luffy55ru.github.io/ai-roi-calculator/gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html","name":"Live LLM Token Counter & API Cost Calculator (2026) [Free]","description":"Paste any prompt or document to count tokens live and compare 2026 API costs across OpenAI, Claude, Gemini & DeepSeek. 100% client-side.","inLanguage":"en-US","isPartOf":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#website"},"about":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"},"author":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#author"},"publisher":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"},"datePublished":"2026-11-04","dateModified":"2026-12-14","speakable":{"@type":"SpeakableSpecification","cssSelector":[".aeo-answer-box","h1"]}},{"@type":"WebSite","@id":"https://luffy55ru.github.io/ai-roi-calculator/#website","name":"AIROI.dev — 2026 AI & API ROI Calculators","url":"https://luffy55ru.github.io/ai-roi-calculator/","publisher":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"}}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://luffy55ru.github.io/ai-roi-calculator/#org","name":"AIROI.dev","url":"https://luffy55ru.github.io/ai-roi-calculator/","logo":{"@type":"ImageObject","url":"https://luffy55ru.github.io/ai-roi-calculator/favicon-192x192.png"},"description":"Independent AI, LLM API Token & B2B SaaS FinOps Benchmark Suite.","sameAs":["https://github.com/luffy55ru/ai-roi-calculator","https://x.com/AIROIdevyy","https://dev.to/airoi"]},{"@type":"Person","@id":"https://luffy55ru.github.io/ai-roi-calculator/#author","name":"AIROI.dev FinOps & AI Benchmark Team","url":"https://github.com/luffy55ru/ai-roi-calculator","jobTitle":"Cloud & AI Cost Systems Engineering","worksFor":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"}},{"@type":"WebPage","@id":"https://luffy55ru.github.io/ai-roi-calculator/gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html#webpage","url":"https://luffy55ru.github.io/ai-roi-calculator/gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html","name":"Live LLM Token Counter & API Cost Calculator (2026) [Free]","description":"Paste any prompt or document to count tokens live and compare 2026 API costs across OpenAI, Claude, Gemini & DeepSeek. 100% client-side.","inLanguage":"en-US","isPartOf":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#website"},"about":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"},"author":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#author"},"publisher":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"},"datePublished":"2026-11-04","dateModified":"2026-12-15","speakable":{"@type":"SpeakableSpecification","cssSelector":[".aeo-answer-box","h1"]}},{"@type":"WebSite","@id":"https://luffy55ru.github.io/ai-roi-calculator/#website","name":"AIROI.dev — 2026 AI & API ROI Calculators","url":"https://luffy55ru.github.io/ai-roi-calculator/","publisher":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"},"potentialAction":{"@type":"SearchAction","target":"https://luffy55ru.github.io/ai-roi-calculator/?q={search_term_string}","query-input":"required name=search_term_string"}}]}
   </script>
   <script type="application/ld+json" id="airoi-entity-graph">
   {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://luffy55ru.github.io/ai-roi-calculator/#org","name":"AIROI.dev","url":"https://luffy55ru.github.io/ai-roi-calculator/","logo":{"@type":"ImageObject","url":"https://luffy55ru.github.io/ai-roi-calculator/favicon-192x192.png"},"description":"Independent AI, LLM API Token & B2B SaaS FinOps Benchmark Suite.","sameAs":["https://github.com/luffy55ru/ai-roi-calculator","https://x.com/AIROIdevyy","https://dev.to/airoi"]},{"@type":"Person","@id":"https://luffy55ru.github.io/ai-roi-calculator/#author","name":"AIROI.dev FinOps & AI Benchmark Team","url":"https://github.com/luffy55ru/ai-roi-calculator","jobTitle":"Cloud & AI Cost Systems Engineering","worksFor":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"}},{"@type":"WebPage","@id":"https://luffy55ru.github.io/ai-roi-calculator/gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html#webpage","url":"https://luffy55ru.github.io/ai-roi-calculator/gpt-4o-vs-claude-3-7-vs-deepseek-r1-token-calculator.html","name":"Live LLM Token Counter & API Cost Calculator (2026) [Free]","description":"Paste any prompt or document to count tokens live and compare 2026 API costs across OpenAI, Claude, Gemini & DeepSeek. 100% client-side.","inLanguage":"en-US","isPartOf":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#website"},"about":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"},"author":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#author"},"publisher":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"},"datePublished":"2026-11-04","dateModified":"2026-12-14","speakable":{"@type":"SpeakableSpecification","cssSelector":[".aeo-answer-box","h1"]}},{"@type":"WebSite","@id":"https://luffy55ru.github.io/ai-roi-calculator/#website","name":"AIROI.dev — 2026 AI & API ROI Calculators","url":"https://luffy55ru.github.io/ai-roi-calculator/","publisher":{"@id":"https://luffy55ru.github.io/ai-roi-calculator/#org"}}]}
   </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand-logo">
@@ -226,7 +225,7 @@
     </p>
   </section>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <aside class="aeo-answer-box" aria-label="2026 Quick Benchmark Summary">
       <div class="aeo-answer-header">
         <span>⚡ Quick Answer: How many words equal 1,000 LLM tokens and how is prompt API cost calculated?</span>
@@ -266,7 +265,7 @@
             <span>Daily API Calls</span>
             <span id="dailyCallsVal" class="control-value">1,000 calls/day</span>
           </div>
-          <input type="range" id="dailyCalls" min="1" max="50000" step="50" value="1000" />
+          <input type="range" id="dailyCalls" min="1" max="50000" step="50" value="1000"  aria-label="Daily Calls" />
           <div class="range-hints">
             <span>1 call</span>
             <span>25,000 calls</span>
@@ -279,7 +278,7 @@
             <span>Expected Output Tokens per Call</span>
             <span id="outputTokensVal" class="control-value">500 tokens</span>
           </div>
-          <input type="range" id="outputTokens" min="100" max="4000" step="50" value="500" />
+          <input type="range" id="outputTokens" min="100" max="4000" step="50" value="500"  aria-label="Output Tokens" />
           <div class="range-hints">
             <span>100 tokens</span>
             <span>2,000 tokens</span>
@@ -437,10 +436,8 @@
         </a>
       </div>
     </section>
-  </main>
-
   
-  <nav class="container cluster-mesh-nav" aria-label="2026 AI & API ROI Topic Clusters">
+    <section class="section-block cluster-mesh-nav" aria-label="2026 AI & API ROI Topic Clusters">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
       <strong style="font-size:0.95rem; color:var(--text-primary);">🧭 Complete 2026 AI &amp; API FinOps Benchmark Directory (22 Free Tools)</strong>
       <a href="llms.txt" style="font-size:0.78rem; color:#38bdf8;">📄 Machine-Readable Index (llms.txt)</a>
@@ -489,7 +486,11 @@
         </ul>
       </div>
     </div>
-  </nav>
+  </section>
+  </main>
+
+  
+  
 
   <footer class="site-footer">
     <div class="container footer-inner">
